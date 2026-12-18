@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2026 을지가족 송년의 밤 - 1 to 50</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #071024;
+      --navy-mid: #0f1f44;
+      --navy-purple: #1b1742;
+      --gold-light: #fae3a2;
+      --gold-main: #d8b256;
+      --gold-dark: #9c7625;
+      --glass-bg: rgba(15, 29, 62, 0.72);
+      --glass-border: rgba(216, 178, 86, 0.45);
+      --text-white: #ffffff;
+      --danger: #ff5c6c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-white);
+      background: radial-gradient(circle at 50% 18%, #1e2d68 0%, var(--navy-mid) 42%, var(--navy-deep) 80%, var(--navy-purple) 100%);
+      touch-action: manipulation;
+    }
+
+    .bg-decor {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 227, 162, 0.95) 0%, rgba(216, 178, 86, 0) 70%);
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      opacity: 0.35;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7); opacity: 0.2; }
+      50% { transform: scale(1.25); opacity: 0.85; }
+    }
+
+    .music-svg {
+      position: absolute;
+      right: -18px;
+      bottom: -10px;
+      width: 240px;
+      height: 240px;
+      opacity: 0.16;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-70 {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-70-num {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+      background: linear-gradient(180deg, #ffffff 20%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge-70-text {
+      font-size: 8.5px;
+      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 600;
+    }
+
+    .event-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(10, 22, 48, 0.72);
+      border: 1px solid rgba(216, 178, 86, 0.6);
+      box-shadow: 0 0 12px rgba(216, 178, 86, 0.15);
+      white-space: nowrap;
+    }
+
+    .header {
+      text-align: center;
+      position: relative;
+    }
+
+    .sub-en {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(14px, 3.8vw, 17px);
+      color: var(--gold-main);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 10px rgba(216, 178, 86, 0.35);
+    }
+
+    .main-title {
+      font-size: clamp(22px, 6vw, 27px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-top: 1px;
+      line-height: 1.2;
+    }
+
+    .main-title .year {
+      background: linear-gradient(180deg, #fff4cc 0%, var(--gold-main) 65%, #b58829 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ribbon-row {
+      margin-top: 6px;
+      display: grid;
+      grid-template-columns: 34px 1fr 34px;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(216, 178, 86, 0.55);
+      background: rgba(15, 31, 68, 0.75);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: rgba(216, 178, 86, 0.22);
+    }
+
+    .game-ribbon {
+      justify-self: center;
+      background: linear-gradient(90deg, #b88b2e 0%, #f3d78a 35%, #f9e8b5 50%, #f3d78a 65%, #b88b2e 100%);
+      color: #1c1404;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      padding: 5px 22px;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 12px rgba(243, 215, 138, 0.35);
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 0.95fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .hud-time {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hud-label {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .time-val {
+      font-size: clamp(16px, 4.5vw, 19px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .hud-progress {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .prog-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(5, 12, 28, 0.75);
+      border: 1px solid rgba(216, 178, 86, 0.35);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      transition: width 0.15s ease-out;
+      box-shadow: 0 0 8px rgba(250, 227, 162, 0.7);
+    }
+
+    .hud-next {
+      justify-self: end;
+      background: linear-gradient(135deg, #f8e2a3 0%, #d8b256 55%, #b48628 100%);
+      color: #191204;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 0 14px rgba(248, 226, 163, 0.4);
+      white-space: nowrap;
+      text-align: center;
+      min-width: 82px;
+    }
+
+    .board-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .board {
+      width: min(100%, 420px, 51vh);
+      width: min(100%, 420px, 51dvh);
+      aspect-ratio: 1 / 1;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(10, 22, 50, 0.62);
+      border: 1.5px solid rgba(216, 178, 86, 0.5);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .tile {
+      position: relative;
+      border-radius: 11px;
+      border: 1.5px solid rgba(216, 178, 86, 0.58);
+      background: linear-gradient(160deg, rgba(30, 52, 102, 0.92) 0%, rgba(14, 27, 60, 0.96) 100%);
+      color: #ffffff;
+      font-size: clamp(20px, 5.8vw, 27px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 8px rgba(0, 0, 0, 0.42);
+      transition: transform 0.08s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tile.stage2 {
+      background: linear-gradient(160deg, rgba(84, 64, 28, 0.92) 0%, rgba(42, 31, 14, 0.96) 100%);
+      border-color: rgba(250, 227, 162, 0.82);
+      color: #fff6d9;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.76); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .tile:active:not(.done) {
+      transform: scale(0.92);
+    }
+
+    .tile.done {
+      background: linear-gradient(160deg, rgba(96, 80, 44, 0.35) 0%, rgba(44, 37, 22, 0.4) 100%);
+      border-color: rgba(216, 178, 86, 0.28);
+      color: rgba(250, 227, 162, 0.22);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .tile.done::after {
+      content: '✓';
+      position: absolute;
+      font-size: clamp(22px, 6.2vw, 29px);
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow: 0 0 10px rgba(250, 227, 162, 0.65);
+    }
+
+    .tile.wrong {
+      animation: shake 0.28s ease;
+      border-color: var(--danger);
+      background: linear-gradient(160deg, rgba(160, 32, 48, 0.9) 0%, rgba(88, 16, 28, 0.95) 100%);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .bottom-card {
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .record-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      flex-wrap: wrap;
+    }
+
+    .record-line strong {
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-divider {
+      color: rgba(216, 178, 86, 0.45);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(216, 178, 86, 0.55);
+      background: rgba(18, 36, 76, 0.82);
+      color: #ffffff;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f6de9b 0%, #d4ab4e 60%, #b38527 100%);
+      color: #1a1203;
+      border-color: #fae3a2;
+      font-weight: 900;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.82);
+      padding-bottom: 2px;
+    }
+
+    .footer span {
+      color: var(--gold-light);
+      font-weight: 900;
+      margin-right: 4px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(4, 10, 24, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 370px;
+      max-height: 86vh;
+      max-height: 86dvh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #132550 0%, #09132b 100%);
+      border: 1.5px solid rgba(216, 178, 86, 0.65);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 24px rgba(216, 178, 86, 0.18);
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .modal p.desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .warn-box {
+      background: rgba(255, 92, 108, 0.14);
+      border: 1px solid rgba(255, 92, 108, 0.45);
+      color: #ffd0d5;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .error-msg {
+      color: #ff8c98;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      min-height: 16px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 11px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 178, 86, 0.5);
+      background: rgba(7, 16, 36, 0.85);
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 2px rgba(250, 227, 162, 0.22);
+    }
+
+    .result-time {
+      font-size: 36px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 10%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 4px;
+    }
+
+    .result-rank-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(216, 178, 86, 0.2);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .rank-list {
+      list-style: none;
+      margin: 10px 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      max-height: 46vh;
+      max-height: 46dvh;
+      overflow-y: auto;
+    }
+
+    .rank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+
+    .rank-item.top-1 {
+      background: linear-gradient(90deg, rgba(216, 178, 86, 0.3), rgba(216, 178, 86, 0.08));
+      border-color: rgba(250, 227, 162, 0.65);
+    }
+
+    .rank-item.top-2 {
+      background: linear-gradient(90deg, rgba(203, 213, 225, 0.22), rgba(203, 213, 225, 0.06));
+      border-color: rgba(203, 213, 225, 0.45);
+    }
+
+    .rank-item.top-3 {
+      background: linear-gradient(90deg, rgba(205, 127, 50, 0.24), rgba(205, 127, 50, 0.06));
+      border-color: rgba(205, 127, 50, 0.45);
+    }
+
+    .rank-item.is-me {
+      box-shadow: inset 0 0 0 1.5px var(--gold-light);
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rank-num {
+      width: 24px;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .rank-name {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-dept {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-left: 4px;
+    }
+
+    .rank-score {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .empty-rank {
+      padding: 24px 10px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      padding: 11px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" id="bg-decor">
+    <svg class="music-svg" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 190 Q90 130 220 155" stroke="#fae3a2" stroke-width="1.5"/>
+      <path d="M10 202 Q90 142 220 167" stroke="#fae3a2" stroke-width="1.5"/>
+      <path d="M10 214 Q90 154 220 179" stroke="#fae3a2" stroke-width="1.5"/>
+      <circle cx="155" cy="148" r="10" fill="#fae3a2"/>
+      <path d="M164 148 V86 L198 76 V134" stroke="#fae3a2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="189" cy="136" r="10" fill="#fae3a2"/>
+      <circle cx="105" cy="166" r="8" fill="#d8b256"/>
+      <path d="M112 166 V118 L130 124" stroke="#d8b256" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="app">
+    <div class="top-meta">
+      <div class="badge-70">
+        <div class="badge-70-num">70</div>
+        <div class="badge-70-text">덕분에 70년, 함께 100년<br>을지대학교의료원 창립 70주년</div>
+      </div>
+      <div class="event-pill">12월 29일 (화) 17:30 범석홀</div>
+    </div>
+
+    <header class="header">
+      <div class="sub-en">The Healing Night of EULJI</div>
+      <h1 class="main-title"><span class="year">2026</span> 을지가족 송년의 밤</h1>
+      <div class="ribbon-row">
+        <button class="icon-btn" id="btn-sound" title="효과음 켜기/끄기">🔊</button>
+        <div class="game-ribbon">1 to 50 SPEED TAP</div>
+        <div></div>
+      </div>
+    </header>
+
+    <section class="hud">
+      <div class="hud-time">
+        <span class="hud-label">⏱ TIME</span>
+        <span class="time-val" id="timer-display">00:00.00</span>
+      </div>
+      <div class="hud-progress">
+        <span class="prog-text" id="prog-text">0 / 50</span>
+        <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      </div>
+      <div class="hud-next" id="next-badge">NEXT: 1</div>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board" id="board"></div>
+    </section>
+
+    <section class="bottom-card">
+      <div class="record-line">
+        <span>현재 1위: <strong id="top-record">불러오는 중...</strong></span>
+        <span class="record-divider">|</span>
+        <span>내 기록: <strong id="my-record">--:--.--</strong></span>
+      </div>
+      <div class="action-row">
+        <button class="btn" id="btn-help">게임 방법</button>
+        <button class="btn btn-gold" id="btn-rank">🏆 실시간 랭킹</button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>EMC</span>노원을지대학교병원</footer>
+  </main>
+
+  <!-- 시작 모달 -->
+  <div class="modal-backdrop" id="start-modal">
+    <div class="modal">
+      <h2>🔥 1 to 50 스피드 탭 🔥</h2>
+      <p class="desc">1~25를 누르면 그 자리에 26~50이 나타납니다.<br>참가자마다 숫자 배치는 무작위로 달라집니다.</p>
+      <div class="warn-box">
+        ⚠️ <strong>1인 1회 도전 제한</strong><br>
+        시작 버튼을 누르면 즉시 참여가 등록됩니다.<br>
+        중간에 새로고침하거나 창을 닫으면 재도전할 수 없습니다.
+      </div>
+      <div class="input-group">
+        <label for="player-dept">부서 (필수)</label>
+        <input type="text" id="player-dept" placeholder="예: 내과중환자실" maxlength="16" />
+      </div>
+      <div class="input-group">
+        <label for="player-name">성명 (필수)</label>
+        <input type="text" id="player-name" placeholder="예: 홍길동" maxlength="10" />
+      </div>
+      <div class="error-msg" id="start-error"></div>
+      <div class="modal-actions">
+        <button class="btn" id="btn-start-rank">🏆 랭킹만 보기</button>
+        <button class="btn btn-gold" id="btn-start-game">게임 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이미 참여 완료 모달 -->
+  <div class="modal-backdrop hidden" id="locked-modal">
+    <div class="modal">
+      <h2>✅ 참여 완료</h2>
+      <p class="desc" id="locked-desc">이미 1 to 50 게임에 참여하셨습니다.<br>실시간 랭킹에서 순위를 확인해 보세요!</p>
+      <div class="result-time" id="locked-time">--:--.--</div>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btn-locked-rank">🏆 실시간 랭킹 확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 결과 모달 -->
+  <div class="modal-backdrop hidden" id="result-modal">
+    <div class="modal">
+      <h2>🎉 1 to 50 클리어! 🎉</h2>
+      <div class="result-time" id="result-time">00:00.00</div>
+      <div class="result-rank-badge" id="result-rank-text">기록 저장 중...</div>
+      <p class="desc" id="result-player-info"></p>
+      <div class="modal-actions">
+        <button class="btn hidden" id="btn-retry-save">기록 재전송</button>
+        <button class="btn btn-gold" id="btn-result-rank">🏆 실시간 랭킹 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 실시간 랭킹 모달 -->
+  <div class="modal-backdrop hidden" id="rank-modal">
+    <div class="modal">
+      <h2>🏆 1 to 50 실시간 랭킹</h2>
+      <p class="desc" style="margin-bottom: 6px;">스프레드시트 연동 · 전체 순위 (TOP 30)</p>
+      <ul class="rank-list" id="rank-list">
+        <li class="empty-rank">랭킹을 불러오는 중...</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn" id="btn-refresh-rank">🔄 새로고침</button>
+        <button class="btn btn-gold" id="btn-close-rank">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 게임 방법 모달 -->
+  <div class="modal-backdrop hidden" id="help-modal">
+    <div class="modal">
+      <h2>📖 게임 방법</h2>
+      <p class="desc" style="text-align: left;">
+        1. 부서와 성명을 입력하고 시작하면 5×5 보드에 숫자 <strong>1~25</strong>가 개인별 무작위 배치로 나타납니다.<br><br>
+        2. <strong>1~25</strong>를 순서대로 누르면 그 자리가 골드 컬러의 <strong>26~50</strong>으로 바뀝니다. (오답 터치 시 붉게 표시된 뒤 2초 후 원래 색으로 돌아옵니다.)<br><br>
+        3. <strong>1인 1회</strong>만 도전 가능하며, 50번까지 클리어 즉시 전체 실시간 랭킹에 반영됩니다.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btn-close-help">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyPNEm9w-OBaghw_ne2ygvopRcS_32kNvmnS7_LuAnHBOCiZkZnu--Hl7gRpfARFNt2/exec';
+
+    const GAME_ID = '1to50';
+    const LOCAL_LOCK_KEY = 'eulji_2026_1to50_played_record';
+    const MAX_NUM = 50;
+
+    let nextNum = 1;
+    let stage2Pool = [];
+    let isPlaying = false;
+    let startTime = 0;
+    let finalMsCache = 0;
+    let rafId = null;
+    let soundOn = true;
+    let audioCtx = null;
+    let currentPlayer = { dept: '', name: '' };
+
+    const boardEl = document.getElementById('board');
+    const timerEl = document.getElementById('timer-display');
+    const progTextEl = document.getElementById('prog-text');
+    const progFillEl = document.getElementById('prog-fill');
+    const nextBadgeEl = document.getElementById('next-badge');
+    const topRecordEl = document.getElementById('top-record');
+    const myRecordEl = document.getElementById('my-record');
+
+    const startModal = document.getElementById('start-modal');
+    const lockedModal = document.getElementById('locked-modal');
+    const resultModal = document.getElementById('result-modal');
+    const rankModal = document.getElementById('rank-modal');
+    const helpModal = document.getElementById('help-modal');
+
+    const deptInput = document.getElementById('player-dept');
+    const nameInput = document.getElementById('player-name');
+    const startErrorEl = document.getElementById('start-error');
+    const btnStartGame = document.getElementById('btn-start-game');
+    const btnRetrySave = document.getElementById('btn-retry-save');
+
+    (function createSparkles() {
+      const container = document.getElementById('bg-decor');
+      for (let i = 0; i < 24; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        const size = 3 + Math.random() * 6;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.setProperty('--dur', (2.5 + Math.random() * 4) + 's');
+        s.style.animationDelay = (Math.random() * 3) + 's';
+        container.appendChild(s);
+      }
+    })();
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', gainVal = 0.14) {
+      if (!soundOn) return;
+      initAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playFanfare() {
+      if (!soundOn) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 0.22, 'triangle', 0.16), idx * 90);
+      });
+    }
+
+    function formatTime(ms) {
+      const mins = Math.floor(ms / 60000);
+      const secs = Math.floor((ms % 60000) / 1000);
+      const cs = Math.floor((ms % 1000) / 10);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+    }
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+      return await res.json();
+    }
+
+    async function fetchRankings(renderModal = false) {
+      const listEl = document.getElementById('rank-list');
+      if (renderModal) listEl.innerHTML = '<li class="empty-rank">실시간 랭킹 불러오는 중...</li>';
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?game=${GAME_ID}&t=${Date.now()}`, { redirect: 'follow' });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          const list = data.rankings || [];
+          if (list.length > 0) {
+            topRecordEl.textContent = `${list[0].name} (${list[0].timeStr})`;
+          } else {
+            topRecordEl.textContent = '기록 없음';
+          }
+          if (renderModal) renderRankList(list);
+        } else {
+          topRecordEl.textContent = '불러오기 실패';
+          if (renderModal) listEl.innerHTML = '<li class="empty-rank">랭킹 데이터를 확인하지 못했습니다.</li>';
+        }
+      } catch {
+        topRecordEl.textContent = '연결 오류';
+        if (renderModal) listEl.innerHTML = '<li class="empty-rank">랭킹을 불러오지 못했습니다. 새로고침을 눌러주세요.</li>';
+      }
+    }
+
+    function renderRankList(list) {
+      const listEl = document.getElementById('rank-list');
+      const topList = list.slice(0, 30);
+      if (!topList.length) {
+        listEl.innerHTML = '<li class="empty-rank">아직 완료된 기록이 없습니다.<br>첫 번째 1위에 도전해보세요!</li>';
+        return;
+      }
+      const medals = ['🥇', '🥈', '🥉'];
+      const myKey = (currentPlayer.dept + '|' + currentPlayer.name).replace(/\s+/g, '').toLowerCase();
+
+      listEl.innerHTML = topList.map((item, idx) => {
+        const cls = idx < 3 ? `top-${idx + 1}` : '';
+        const itemKey = (item.dept + '|' + item.name).replace(/\s+/g, '').toLowerCase();
+        const meCls = (myKey !== '|' && itemKey === myKey) ? 'is-me' : '';
+        const badge = idx < 3 ? medals[idx] : `${idx + 1}`;
+        const deptHtml = item.dept ? `<span class="rank-dept">(${escapeHtml(item.dept)})</span>` : '';
+        return `
+          <li class="rank-item ${cls} ${meCls}">
+            <div class="rank-left">
+              <span class="rank-num">${badge}</span>
+              <span class="rank-name">${escapeHtml(item.name)}${deptHtml}</span>
+            </div>
+            <span class="rank-score">${escapeHtml(item.timeStr)}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function buildBoard(hiddenPreview = false) {
+      boardEl.innerHTML = '';
+      const stage1 = shuffle(Array.from({ length: 25 }, (_, i) => i + 1));
+      stage2Pool = shuffle(Array.from({ length: 25 }, (_, i) => i + 26));
+
+      stage1.forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'tile';
+        btn.textContent = hiddenPreview ? '?' : num;
+        btn.dataset.num = num;
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          handleTileTap(btn);
+        });
+        boardEl.appendChild(btn);
+      });
+    }
+
+    function updateTimer() {
+      if (!isPlaying) return;
+      timerEl.textContent = formatTime(performance.now() - startTime);
+      rafId = requestAnimationFrame(updateTimer);
+    }
+
+    async function handleStartClick() {
+      const dept = deptInput.value.trim();
+      const name = nameInput.value.trim();
+      startErrorEl.textContent = '';
+
+      if (!dept) {
+        startErrorEl.textContent = '부서를 입력해 주세요.';
+        deptInput.focus();
+        return;
+      }
+      if (!name) {
+        startErrorEl.textContent = '성명을 입력해 주세요.';
+        nameInput.focus();
+        return;
+      }
+
+      btnStartGame.disabled = true;
+      btnStartGame.textContent = '참여 확인 중...';
+
+      try {
+        const res = await apiPost({ action: 'start', game: GAME_ID, dept, name });
+        if (res.status === 'duplicate') {
+          startErrorEl.textContent = res.message || '이미 참여하신 기록이 있습니다.';
+          btnStartGame.disabled = false;
+          btnStartGame.textContent = '게임 시작';
+          return;
+        }
+        if (res.status !== 'ok') {
+          throw new Error(res.message || '서버 오류');
+        }
+
+        currentPlayer = { dept, name };
+        localStorage.setItem(LOCAL_LOCK_KEY, JSON.stringify({
+          dept, name, status: '진행중', timeStr: '중도 이탈'
+        }));
+
+        initAudio();
+        nextNum = 1;
+        isPlaying = true;
+        startTime = performance.now();
+
+        progTextEl.textContent = `0 / ${MAX_NUM}`;
+        progFillEl.style.width = '0%';
+        nextBadgeEl.textContent = 'NEXT: 1';
+        timerEl.textContent = '00:00.00';
+
+        startModal.classList.add('hidden');
+        buildBoard(false);
+        playTone(520, 0.08, 'sine', 0.12);
+        rafId = requestAnimationFrame(updateTimer);
+      } catch {
+        startErrorEl.textContent = '서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+        btnStartGame.disabled = false;
+        btnStartGame.textContent = '게임 시작';
+      }
+    }
+
+    function handleTileTap(tileEl) {
+      if (!isPlaying || tileEl.classList.contains('done')) return;
+      const num = Number(tileEl.dataset.num);
+
+      if (num === nextNum) {
+        clearTimeout(tileEl._wrongTimer);
+        tileEl.classList.remove('wrong');
+        playTone(380 + (nextNum * 11), 0.065, 'sine', 0.13);
+
+        progTextEl.textContent = `${nextNum} / ${MAX_NUM}`;
+        progFillEl.style.width = `${(nextNum / MAX_NUM) * 100}%`;
+
+        if (num <= 25 && stage2Pool.length > 0) {
+          const replacement = stage2Pool.pop();
+          tileEl.dataset.num = replacement;
+          tileEl.textContent = replacement;
+          tileEl.classList.remove('stage2');
+          void tileEl.offsetWidth;
+          tileEl.classList.add('stage2');
+        } else {
+          tileEl.classList.add('done');
+        }
+
+        if (nextNum === MAX_NUM) {
+          finishGame();
+        } else {
+          nextNum++;
+          nextBadgeEl.textContent = `NEXT: ${nextNum}`;
+        }
+      } else {
+        tileEl.classList.remove('wrong');
+        void tileEl.offsetWidth;
+        tileEl.classList.add('wrong');
+        clearTimeout(tileEl._wrongTimer);
+        tileEl._wrongTimer = setTimeout(() => {
+          tileEl.classList.remove('wrong');
+        }, 2000);
+        playTone(165, 0.12, 'sawtooth', 0.1);
+        if (navigator.vibrate) navigator.vibrate(40);
+      }
+    }
+
+    async function finishGame() {
+      isPlaying = false;
+      cancelAnimationFrame(rafId);
+      finalMsCache = Math.round(performance.now() - startTime);
+      const timeStr = formatTime(finalMsCache);
+
+      timerEl.textContent = timeStr;
+      myRecordEl.textContent = timeStr;
+      nextBadgeEl.textContent = 'CLEAR!';
+
+      localStorage.setItem(LOCAL_LOCK_KEY, JSON.stringify({
+        dept: currentPlayer.dept,
+        name: currentPlayer.name,
+        status: '완료',
+        timeStr
+      }));
+
+      document.getElementById('result-time').textContent = timeStr;
+      document.getElementById('result-rank-text').textContent = '스프레드시트 기록 저장 중...';
+      document.getElementById('result-player-info').textContent = `${currentPlayer.dept} · ${currentPlayer.name}님 수고하셨습니다!`;
+      btnRetrySave.classList.add('hidden');
+
+      playFanfare();
+      launchConfetti();
+      resultModal.classList.remove('hidden');
+
+      await submitFinishScore(finalMsCache, timeStr);
+    }
+
+    async function submitFinishScore(timeMs, timeStr) {
+      const badgeEl = document.getElementById('result-rank-text');
+      badgeEl.textContent = '기록 저장 중...';
+      btnRetrySave.classList.add('hidden');
+
+      try {
+        const res = await apiPost({
+          action: 'finish',
+          game: GAME_ID,
+          dept: currentPlayer.dept,
+          name: currentPlayer.name,
+          timeMs,
+          timeStr
+        });
+
+        if (res.status === 'ok') {
+          badgeEl.textContent = `현재 ${res.rank}위 / 총 ${res.total}명`;
+          if (res.rankings && res.rankings.length > 0) {
+            topRecordEl.textContent = `${res.rankings[0].name} (${res.rankings[0].timeStr})`;
+          }
+        } else {
+          badgeEl.textContent = res.message || '기록 저장 완료';
+        }
+      } catch {
+        badgeEl.textContent = '저장 실패 (네트워크 확인 후 재전송)';
+        btnRetrySave.classList.remove('hidden');
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#fae3a2', '#d8b256', '#ffffff', '#7aa7ff', '#f59e0b'];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -5 - Math.random() * 9,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life -= 0.012;
+          if (p.life > 0 && p.y < canvas.height + 20) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        });
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    btnStartGame.addEventListener('click', handleStartClick);
+    btnRetrySave.addEventListener('click', () => submitFinishScore(finalMsCache, formatTime(finalMsCache)));
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.textContent = soundOn ? '🔊' : '🔇';
+    });
+
+    function openRankModal() {
+      rankModal.classList.remove('hidden');
+      fetchRankings(true);
+    }
+
+    document.getElementById('btn-rank').addEventListener('click', openRankModal);
+    document.getElementById('btn-start-rank').addEventListener('click', openRankModal);
+    document.getElementById('btn-locked-rank').addEventListener('click', openRankModal);
+    document.getElementById('btn-result-rank').addEventListener('click', () => {
+      resultModal.classList.add('hidden');
+      openRankModal();
+    });
+    document.getElementById('btn-refresh-rank').addEventListener('click', () => fetchRankings(true));
+    document.getElementById('btn-close-rank').addEventListener('click', () => rankModal.classList.add('hidden'));
+
+    document.getElementById('btn-help').addEventListener('click', () => helpModal.classList.remove('hidden'));
+    document.getElementById('btn-close-help').addEventListener('click', () => helpModal.classList.add('hidden'));
+
+    (function init() {
+      buildBoard(true);
+      fetchRankings(false);
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_LOCK_KEY) || 'null');
+        if (saved && saved.name) {
+          currentPlayer = { dept: saved.dept || '', name: saved.name };
+          myRecordEl.textContent = saved.timeStr || '--:--.--';
+          document.getElementById('locked-desc').innerHTML =
+            `<strong>${escapeHtml(saved.dept)} · ${escapeHtml(saved.name)}</strong>님은 이미 참여하셨습니다.<br>실시간 랭킹에서 전체 순위를 확인해 보세요!`;
+          document.getElementById('locked-time').textContent = saved.timeStr || '참여 완료';
+          startModal.classList.add('hidden');
+          lockedModal.classList.remove('hidden');
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

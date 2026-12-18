@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 을지가족 송년의 밤 - 1 to 50 실시간 랭킹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #060e20;
+      --navy-mid: #0e1f47;
+      --navy-purple: #1a1540;
+      --gold-light: #fae3a2;
+      --gold-main: #d8b256;
+      --glass-bg: rgba(13, 27, 60, 0.78);
+      --glass-border: rgba(216, 178, 86, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: #ffffff;
+      background: radial-gradient(circle at 50% 12%, #23306d 0%, var(--navy-mid) 42%, var(--navy-deep) 82%, var(--navy-purple) 100%);
+    }
+
+    .board-app {
+      width: 100%;
+      max-width: 1180px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 26px 36px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid rgba(216, 178, 86, 0.45);
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .b70-num {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 20%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .b70-text {
+      font-size: 12px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    .title-center { text-align: center; }
+
+    .sub-en {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--gold-main);
+      letter-spacing: 0.5px;
+    }
+
+    .main-title {
+      font-size: clamp(26px, 2.8vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-top: 2px;
+    }
+
+    .main-title span {
+      background: linear-gradient(180deg, #fff4cc 0%, var(--gold-main) 70%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .event-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(8, 18, 42, 0.8);
+      border: 1px solid rgba(216, 178, 86, 0.65);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .refresh-btn {
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(216, 178, 86, 0.55);
+      background: rgba(216, 178, 86, 0.16);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover { background: rgba(216, 178, 86, 0.3); }
+
+    .panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 22px 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(216, 178, 86, 0.3);
+    }
+
+    .panel-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+
+    .panel-badge {
+      font-size: 15px;
+      font-weight: 800;
+      color: #191204;
+      background: linear-gradient(135deg, #f8e2a3, #d8b256);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .rank-list {
+      list-style: none;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: min-content;
+      gap: 12px 20px;
+      align-content: start;
+    }
+
+    .rank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 22px;
+    }
+
+    .rank-item.top-1 {
+      grid-column: 1 / -1;
+      padding: 20px 28px;
+      background: linear-gradient(90deg, rgba(216, 178, 86, 0.38), rgba(216, 178, 86, 0.12));
+      border-color: rgba(250, 227, 162, 0.85);
+      box-shadow: 0 0 22px rgba(216, 178, 86, 0.28);
+      font-size: 30px;
+    }
+
+    .rank-item.top-2 {
+      padding: 18px 24px;
+      background: linear-gradient(90deg, rgba(203, 213, 225, 0.28), rgba(203, 213, 225, 0.08));
+      border-color: rgba(203, 213, 225, 0.6);
+      font-size: 25px;
+    }
+
+    .rank-item.top-3 {
+      padding: 18px 24px;
+      background: linear-gradient(90deg, rgba(205, 127, 50, 0.3), rgba(205, 127, 50, 0.08));
+      border-color: rgba(205, 127, 50, 0.6);
+      font-size: 25px;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .rank-num {
+      width: 38px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .rank-name {
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-dept {
+      font-size: 0.7em;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      margin-left: 8px;
+    }
+
+    .rank-score {
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 24px;
+      font-weight: 600;
+      padding: 60px 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 1px;
+    }
+
+    .footer span {
+      color: var(--gold-light);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="board-app">
+    <header class="header">
+      <div class="brand-left">
+        <div class="b70-num">70</div>
+        <div class="b70-text">덕분에 70년, 함께 100년<br>을지대학교의료원 창립 70주년</div>
+      </div>
+
+      <div class="title-center">
+        <div class="sub-en">The Healing Night of EULJI</div>
+        <h1 class="main-title"><span>2026</span> 을지가족 송년의 밤</h1>
+      </div>
+
+      <div class="controls-right">
+        <div class="event-pill">12월 29일 (화) 17:30 범석홀</div>
+        <div class="status-row">
+          <span id="last-updated">자동 갱신 대기 중...</span>
+          <button class="refresh-btn" id="btn-manual-refresh">🔄 지금 갱신</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🔥 1 to 50 스피드 탭 실시간 랭킹</div>
+        <div class="panel-badge" id="count-badge">완료 0명</div>
+      </div>
+      <ul class="rank-list" id="rank-list">
+        <li class="empty-msg">데이터를 불러오는 중...</li>
+      </ul>
+    </section>
+
+    <footer class="footer"><span>EMC</span>노원을지대학교병원 · 5초마다 자동 갱신</footer>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyPNEm9w-OBaghw_ne2ygvopRcS_32kNvmnS7_LuAnHBOCiZkZnu--Hl7gRpfARFNt2/exec';
+    const GAME_ID = '1to50';
+    const REFRESH_INTERVAL_MS = 5000;
+    const TOP_LIMIT = 10;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderBoard(list) {
+      const listEl = document.getElementById('rank-list');
+      document.getElementById('count-badge').textContent = `완료 ${list.length}명`;
+
+      const topList = list.slice(0, TOP_LIMIT);
+      if (!topList.length) {
+        listEl.innerHTML = '<li class="empty-msg">아직 완료된 기록이 없습니다.</li>';
+        return;
+      }
+
+      const medals = ['🥇', '🥈', '🥉'];
+      listEl.innerHTML = topList.map((item, idx) => {
+        const cls = idx < 3 ? `top-${idx + 1}` : '';
+        const badge = idx < 3 ? medals[idx] : `${idx + 1}`;
+        const deptHtml = item.dept ? `<span class="rank-dept">(${escapeHtml(item.dept)})</span>` : '';
+        return `
+          <li class="rank-item ${cls}">
+            <div class="rank-left">
+              <span class="rank-num">${badge}</span>
+              <span class="rank-name">${escapeHtml(item.name)}${deptHtml}</span>
+            </div>
+            <span class="rank-score">${escapeHtml(item.timeStr)}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function refreshBoard() {
+      try {
+        const res = await fetch(`${SCRIPT_URL}?game=${GAME_ID}&t=${Date.now()}`, { redirect: 'follow' });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          renderBoard(data.rankings || []);
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          document.getElementById('last-updated').textContent = `마지막 갱신 ${hh}:${mm}:${ss}`;
+        }
+      } catch {
+        document.getElementById('last-updated').textContent = '갱신 지연 (자동 재시도 중)';
+      }
+    }
+
+    document.getElementById('btn-manual-refresh').addEventListener('click', refreshBoard);
+    refreshBoard();
+    setInterval(refreshBoard, REFRESH_INTERVAL_MS);
+  </script>
+</body>
+</html>
