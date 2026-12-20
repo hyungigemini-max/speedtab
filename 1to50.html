@@ -746,8 +746,8 @@
       <p class="desc">1~25를 누르면 그 자리에 26~50이 나타납니다.<br>참가자마다 숫자 배치는 무작위로 달라집니다.</p>
       <div class="warn-box">
         ⚠️ <strong>1인 1회 도전 제한</strong><br>
-        시작 버튼을 누르면 즉시 참여가 등록됩니다.<br>
-        중간에 새로고침하거나 창을 닫으면 재도전할 수 없습니다.
+        시작 버튼을 누르면 스프레드시트에 참여가 등록됩니다.<br>
+        중간에 나가거나 새로고침하면 재도전할 수 없습니다.
       </div>
       <div class="input-group">
         <label for="player-dept">부서 (필수)</label>
@@ -761,18 +761,6 @@
       <div class="modal-actions">
         <button class="btn" id="btn-start-rank">🏆 랭킹만 보기</button>
         <button class="btn btn-gold" id="btn-start-game">게임 시작</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 이미 참여 완료 모달 -->
-  <div class="modal-backdrop hidden" id="locked-modal">
-    <div class="modal">
-      <h2>✅ 참여 완료</h2>
-      <p class="desc" id="locked-desc">이미 1 to 50 게임에 참여하셨습니다.<br>실시간 랭킹에서 순위를 확인해 보세요!</p>
-      <div class="result-time" id="locked-time">--:--.--</div>
-      <div class="modal-actions">
-        <button class="btn btn-gold" id="btn-locked-rank">🏆 실시간 랭킹 확인</button>
       </div>
     </div>
   </div>
@@ -825,7 +813,6 @@
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyPNEm9w-OBaghw_ne2ygvopRcS_32kNvmnS7_LuAnHBOCiZkZnu--Hl7gRpfARFNt2/exec';
 
     const GAME_ID = '1to50';
-    const LOCAL_LOCK_KEY = 'eulji_2026_1to50_played_record';
     const MAX_NUM = 50;
 
     let nextNum = 1;
@@ -847,7 +834,6 @@
     const myRecordEl = document.getElementById('my-record');
 
     const startModal = document.getElementById('start-modal');
-    const lockedModal = document.getElementById('locked-modal');
     const resultModal = document.getElementById('result-modal');
     const rankModal = document.getElementById('rank-modal');
     const helpModal = document.getElementById('help-modal');
@@ -1043,9 +1029,6 @@
         }
 
         currentPlayer = { dept, name };
-        localStorage.setItem(LOCAL_LOCK_KEY, JSON.stringify({
-          dept, name, status: '진행중', timeStr: '중도 이탈'
-        }));
 
         initAudio();
         nextNum = 1;
@@ -1119,13 +1102,6 @@
       timerEl.textContent = timeStr;
       myRecordEl.textContent = timeStr;
       nextBadgeEl.textContent = 'CLEAR!';
-
-      localStorage.setItem(LOCAL_LOCK_KEY, JSON.stringify({
-        dept: currentPlayer.dept,
-        name: currentPlayer.name,
-        status: '완료',
-        timeStr
-      }));
 
       document.getElementById('result-time').textContent = timeStr;
       document.getElementById('result-rank-text').textContent = '스프레드시트 기록 저장 중...';
@@ -1228,7 +1204,6 @@
 
     document.getElementById('btn-rank').addEventListener('click', openRankModal);
     document.getElementById('btn-start-rank').addEventListener('click', openRankModal);
-    document.getElementById('btn-locked-rank').addEventListener('click', openRankModal);
     document.getElementById('btn-result-rank').addEventListener('click', () => {
       resultModal.classList.add('hidden');
       openRankModal();
@@ -1242,19 +1217,6 @@
     (function init() {
       buildBoard(true);
       fetchRankings(false);
-
-      try {
-        const saved = JSON.parse(localStorage.getItem(LOCAL_LOCK_KEY) || 'null');
-        if (saved && saved.name) {
-          currentPlayer = { dept: saved.dept || '', name: saved.name };
-          myRecordEl.textContent = saved.timeStr || '--:--.--';
-          document.getElementById('locked-desc').innerHTML =
-            `<strong>${escapeHtml(saved.dept)} · ${escapeHtml(saved.name)}</strong>님은 이미 참여하셨습니다.<br>실시간 랭킹에서 전체 순위를 확인해 보세요!`;
-          document.getElementById('locked-time').textContent = saved.timeStr || '참여 완료';
-          startModal.classList.add('hidden');
-          lockedModal.classList.remove('hidden');
-        }
-      } catch {}
     })();
   </script>
 </body>
